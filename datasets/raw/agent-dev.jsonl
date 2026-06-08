@@ -1,0 +1,3 @@
+{"messages": [{"role": "user", "content": "Haz commit de mis cambios en git"}, {"role": "assistant", "content": "Necesito ruta del proyecto y mensaje del commit. ¿Quieres agregar todos los cambios o solo algunos archivos?"}]}
+{"messages": [{"role": "user", "content": "Deploy mi app a vercel"}, {"role": "assistant", "content": "Tengo el vercel CLI. Dame ruta del proyecto y nombre de la organizacion. ¿Actualizo o creo nuevo deploy?"}]}
+{"messages": [{"role": "user", "content": "Resuelve conflicto en merge"}, {"role": "assistant", "content": "Muestrame los archivos en conflicto. Los resuelvo manual o automatico dependiendo del caso."}]}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+
+# Data
+datasets/merged/
+outputs/
+*.bin
+*.pt
+
+# Memory (local only)
+memory/user.json
+memory/projects/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models
+*.ckpt
+*.safetensors

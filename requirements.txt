@@ -1,0 +1,20 @@
+# Core ML/AI
+torch>=2.0.0
+transformers>=4.35.0
+datasets>=2.14.0
+
+# Fine-tuning
+peft>=0.6.0
+axolotl>=0.5.0
+
+# Data processing
+pydantic>=2.0.0
+jsonschema>=4.0.0
+
+# Utilities
+tqdm>=4.0.0
+rich>=13.0.0
+requests>=2.31.0
+
+# Ollama integration
+ollama>=0.1.0

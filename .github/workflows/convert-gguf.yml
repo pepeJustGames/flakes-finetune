@@ -1,0 +1,45 @@
+name: Convert to GGUF
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'outputs/flakes-1.5-merged/**'
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+        
+    - name: Install llama.cpp
+      run: |
+        git clone https://github.com/ggerganov/llama.cpp
+        cd llama.cpp
+        pip install -r requirements.txt
+      
+    - name: Download merged model
+      run: |
+        git lfs install
+        git clone https://huggingface.co/${{ vars.HF_REPO }} outputs/flakes-1.5-merged
+        
+    - name: Convert to GGUF Q4_K_M
+      run: |
+        cd llama.cpp
+        python convert_hf_to_gguf.py ../outputs/flakes-1.5-merged --outtype q4_k_m --outfile ../outputs/flakes-1.5.Q4_K_M.gguf
+      
+    - name: Upload GGUF artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: flakes-1.5-gguf
+        path: outputs/flakes-1.5.Q4_K_M.gguf
+      
+    - name: Test conversion
+      run: |
+        cd llama.cpp
+        ./llama-cli -m ../outputs/flakes-1.5.Q4_K_M.gguf -p "Hola, quien eres?" -n 50

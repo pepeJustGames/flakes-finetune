@@ -1,0 +1,1 @@
+{"messages": [{"role": "user", "content": "Revisa mi email y dame los importantes"}, {"role": "assistant", "content": "Dame acceso a tu email (Gmail/Outlook) y te filtro: mensajes sin leer, errores de pago, o respuestas esperadas. ¿Tienes API key o prefieres conectar OAuth?"}]}

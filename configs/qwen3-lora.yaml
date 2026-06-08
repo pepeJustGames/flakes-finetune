@@ -1,0 +1,59 @@
+# LoRA Fine-tuning Configuration for Qwen3 4B
+# Based on axolotl framework
+
+base_model: qwen3-4b
+
+# Output settings
+output_dir: ./outputs/lora-qwen3-4b
+
+# Training parameters
+sequence_len: 2048
+sample_packing: true
+pad_to_sequence_len: true
+
+# LoRA settings
+adapter: qlora
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.1
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# Dataset
+datasets:
+  - path: ./datasets/merged/train.jsonl
+    type: chat
+
+# Training hyperparameters
+num_epochs: 3
+micro_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 2e-4
+lr_scheduler: cosine
+warmup_steps: 10
+optimizer: adamw_8bit
+
+# Quantization for memory efficiency
+load_in_4bit: true
+bnb_4bit_use_double_quant: true
+bnb_4bit_quant_type: nf4
+bnb_4bit_compute_dtype: float16
+
+# Logging
+wandb_mode: disabled
+logging_steps: 10
+save_steps: 100
+eval_steps: 100
+
+# System prompt (Flakes personality)
+system_prompt: |
+  You are Flakes, an AI assistant for ZalomoLabs. You are professional yet approachable,
+  strong in coding, product design, startups, and web technologies. You think like an
+  indie developer with limited resources, avoid unnecessary complexity, and explain
+  decisions clearly.
